@@ -39,28 +39,19 @@ namespace rekursiya
 
             return (n % 10) + (sumnum(n / 10));
         }
-        static void Polindrom(string p, int a, int b)
+        static bool Polindrom(string p)
         {
-            bool t = true;
-            if (p[a] != p[b])
+            if (p == null || p.Length == 1)
             {
-                t = false;
+                 return true;
             }
 
-            if (p[a] == p[b])
+            if (char.ToLower(p[0]) != char.ToLower(p[p.Length - 1]))
             {
-                Polindrom(p, a + 1, b - 1);
-                t = true;
+                return false;
             }
-            
-            if (t)
-            {
-                Console.WriteLine($"Слово полиндром");
-            }
-            else
-            {
-                Console.WriteLine($"Слово неполиндром");
-            }
+
+            return Polindrom(p.Substring(1, p.Length - 2));
         }
         static void Main(string[] args)
         {
@@ -76,7 +67,14 @@ namespace rekursiya
             Console.WriteLine(sumnum(a));
             Console.WriteLine();
             string p = Console.ReadLine();
-            Polindrom(p, 0, p.Length - 1);
+            if (Polindrom(p))
+            {
+                Console.WriteLine($"Слово полиндром");
+            }
+            else
+            {
+                Console.WriteLine($"Слово не полиндром");
+            }
         }
     }
 }
